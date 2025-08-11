@@ -1,0 +1,15 @@
+version: "3.9"
+services:
+  uno:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: uno
+    ports:
+      - "8080:8080"
+    environment:
+      UNO_LOG: "json"
+      UNO_PORT: "8080"
+    volumes:
+      - ./public/pdfs:/srv/public/pdfs
+    restart: unless-stopped
